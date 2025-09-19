@@ -1,0 +1,7 @@
+__pycache__/
+*.egg-info/
+.env
+venv/
+.venv/
+.vscode/
+librechat/

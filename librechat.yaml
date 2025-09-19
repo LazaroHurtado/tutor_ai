@@ -1,0 +1,46 @@
+
+version: 1.2.1
+cache: true
+
+endpoints:
+  azureOpenAI:
+    titleConvo: true
+    titleModel: "gpt-5-nano"
+    plugins: false
+    assistants: false
+
+    groups:
+      - group: "chat-models"
+        apiKey: ${AZURE_API_KEY}
+        instanceName: ${AZURE_OPENAI_API_INSTANCE_NAME}
+        version: "2024-12-01-preview"
+        assistants: false
+        models:
+          gpt-5-chat:
+            deploymentName: "gpt-5-chat"
+          gpt-5-nano:
+            deploymentName: "gpt-5-nano"
+
+  azureAssistants:
+    capabilities: ["code_interpreter", "actions", "tools"]
+
+mcpServers:
+  tutor-ai:
+    type: sse
+    url: http://100.72.187.81:6465/mcp
+
+speech:
+  stt:
+    azureOpenAI:
+      instanceName: ${AZURE_OPENAI_API_INSTANCE_NAME}
+      apiKey: ${AZURE_API_KEY}
+      deploymentName: "whisper"
+      apiVersion: "2024-06-01"
+  tts:
+    azureOpenAI:
+      instanceName: ${AZURE_OPENAI_API_INSTANCE_NAME}
+      apiKey: ${AZURE_API_KEY}
+      deploymentName: "gpt-4o-mini-tts"
+      apiVersion: "2025-03-01-preview"
+      model: "gpt-4o-mini-tts"
+      voices: ['alloy', 'echo', 'fable', 'onyx', 'nova', 'shimmer']
